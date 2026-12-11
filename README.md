@@ -1,5 +1,6 @@
 # Foresight Concept — Year-End Campaign Landing Page
 
+**🔗 Live demo:** https://manyashri1901.github.io/potential-octo-engine/
 A festive, glassmorphism landing page for **Foresight Concept**, a fictional Google Workspace automation product.
 The campaign — *"Wrap up 2026 — automate your year-end Google Workspace tasks."* — speaks to school IT admins and
 small-business teams who need to archive files, remove access for leavers, audit sharing and send year-end reports
