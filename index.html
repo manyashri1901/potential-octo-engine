@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="festive">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foresight Concept — Wrap up 2026 with Google Workspace automation</title>
+  <meta name="description" content="A concept year-end campaign page: archive term files, transfer Drive ownership, remove departed users, audit sharing and send reports before the holidays.">
+  <meta name="theme-color" content="#191C20">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Apply the saved theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('fc-theme');
+        if (saved === 'festive' || saved === 'standard') root.setAttribute('data-theme', saved);
+      } catch (e) { /* storage unavailable: keep default */ }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Decorative background layers -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="glow glow--holly-a"></div>
+    <div class="glow glow--holly-b"></div>
+    <div class="glow glow--warm"></div>
+  </div>
+  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+  <!-- 1. Navbar -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Foresight Concept, back to top">
+        <img src="assets/logo.svg" alt="" width="32" height="32">
+        <span>Foresight<span class="brand-sub"> Concept</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#checklist">Checklist</a></li>
+          <li><a href="#offer">Offer</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+
+        <button class="theme-toggle" type="button" role="switch" aria-checked="true" id="theme-toggle">
+          <span class="visually-hidden">Seasonal theme: </span>
+          <span class="theme-toggle-opt" data-opt="festive">Festive</span>
+          <span class="theme-toggle-opt" data-opt="standard">Standard</span>
+        </button>
+
+        <a class="btn btn--primary btn--sm" href="#offer">Get the holiday plan</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 2. Hero -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-anim" style="--i:0">
+          <span class="festive-only">Year-end campaign · December 2026</span>
+          <span class="standard-only">Google Workspace automation</span>
+        </p>
+        <h1 class="hero-title hero-anim" id="hero-title" style="--i:1">
+          Wrap up 2026 — <span class="accent-text">automate your year-end</span> Google Workspace tasks.
+        </h1>
+        <p class="hero-text hero-anim" style="--i:2">
+          For school IT admins and small-business teams: archive term files, remove access for people who left,
+          audit sharing and send year-end reports — all before the holidays, without a weekend of clicking.
+        </p>
+        <div class="hero-actions hero-anim" style="--i:3">
+          <a class="btn btn--primary" href="#checklist">Start year-end cleanup</a>
+          <a class="btn btn--ghost" href="#how">See how it works</a>
+        </div>
+        <ul class="hero-meta hero-anim" style="--i:4" aria-label="Highlights">
+          <li><img src="assets/icon-shield.svg" alt="" width="18" height="18"> Admin-approved scopes</li>
+          <li><img src="assets/icon-clock.svg" alt="" width="18" height="18"> Runs in the background</li>
+        </ul>
+      </div>
+
+      <!-- Dashboard preview -->
+      <div class="hero-visual hero-anim" style="--i:3">
+        <div class="tilt" id="tilt">
+          <div class="float">
+            <figure class="glass dash" aria-label="Dashboard preview with three sample automation tasks">
+              <div class="dash-head">
+                <div>
+                  <p class="dash-kicker">Automation run</p>
+                  <p class="dash-title">Year-end 2026</p>
+                </div>
+                <span class="dash-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              </div>
+
+              <ul class="dash-list">
+                <li class="dash-task">
+                  <img src="assets/icon-archive.svg" alt="" width="22" height="22">
+                  <div class="dash-task-body">
+                    <p class="dash-task-name">Archive “Autumn Term 2026” drive</p>
+                    <div class="mini-bar" aria-hidden="true"><span style="--w:64%"></span></div>
+                    <p class="dash-task-meta">1,284 of 2,010 files</p>
+                  </div>
+                  <span class="chip chip--running">Running</span>
+                </li>
+                <li class="dash-task">
+                  <img src="assets/icon-transfer.svg" alt="" width="22" height="22">
+                  <div class="dash-task-body">
+                    <p class="dash-task-name">Transfer ownership · 12 leavers</p>
+                    <p class="dash-task-meta">Starts Fri 18 Dec, 18:00</p>
+                  </div>
+                  <span class="chip chip--scheduled">Scheduled</span>
+                </li>
+                <li class="dash-task">
+                  <img src="assets/icon-link.svg" alt="" width="22" height="22">
+                  <div class="dash-task-body">
+                    <p class="dash-task-name">Public link audit</p>
+                    <p class="dash-task-meta">214 links restricted</p>
+                  </div>
+                  <span class="chip chip--done">Done</span>
+                </li>
+              </ul>
+              <figcaption class="dash-foot">Sample data · concept preview</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Countdown -->
+    <section class="section section--tight container" id="countdown" aria-labelledby="countdown-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Offer window</p>
+        <h2 class="section-title" id="countdown-title">Time left in 2026</h2>
+        <p class="section-sub">Counting down to 1 January 2027, 00:00 in your local time.</p>
+      </div>
+
+      <div class="countdown" id="countdown-tiles" role="timer" aria-label="Time remaining until 1 January 2027">
+        <div class="glass cd-tile reveal" style="--d:0">
+          <span class="cd-value" data-unit="days" aria-hidden="true"></span>
+          <span class="cd-label">Days</span>
+        </div>
+        <div class="glass cd-tile reveal" style="--d:1">
+          <span class="cd-value" data-unit="hours" aria-hidden="true"></span>
+          <span class="cd-label">Hours</span>
+        </div>
+        <div class="glass cd-tile reveal" style="--d:2">
+          <span class="cd-value" data-unit="minutes" aria-hidden="true"></span>
+          <span class="cd-label">Minutes</span>
+        </div>
+        <div class="glass cd-tile reveal" style="--d:3">
+          <span class="cd-value" data-unit="seconds" aria-hidden="true"></span>
+          <span class="cd-label">Seconds</span>
+        </div>
+        <p class="visually-hidden" id="countdown-sr"></p>
+      </div>
+
+      <p class="glass countdown-ended" id="countdown-ended" hidden>
+        Happy New Year 🎉 — the offer has ended.
+      </p>
+    </section>
+
+    <!-- 4. Checklist -->
+    <section class="section container" id="checklist" aria-labelledby="checklist-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Interactive checklist</p>
+        <h2 class="section-title" id="checklist-title">Your year-end checklist</h2>
+        <p class="section-sub">Tick off each task as you go. Your progress is saved in this browser.</p>
+      </div>
+
+      <div class="progress glass reveal" id="progress">
+        <div class="progress-row">
+          <p class="progress-text" id="progress-text" aria-live="polite">0 of 5 done</p>
+          <button class="link-btn" type="button" id="checklist-reset">Reset</button>
+        </div>
+        <div class="progress-track" role="progressbar" aria-labelledby="progress-text"
+             aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-bar">
+          <span class="progress-fill" id="progress-fill"></span>
+        </div>
+      </div>
+
+      <ul class="checklist" data-stagger>
+        <li class="reveal">
+          <button class="glass check-card" type="button" aria-pressed="false" data-task="archive">
+            <span class="check-icon"><img src="assets/icon-archive.svg" alt="" width="26" height="26"></span>
+            <span class="check-body">
+              <span class="check-title">Archive term files</span>
+              <span class="check-desc">Move this term’s shared drives into a dated, read-only archive.</span>
+            </span>
+            <span class="check-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path class="check-path" d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            </span>
+          </button>
+        </li>
+        <li class="reveal">
+          <button class="glass check-card" type="button" aria-pressed="false" data-task="transfer">
+            <span class="check-icon"><img src="assets/icon-transfer.svg" alt="" width="26" height="26"></span>
+            <span class="check-body">
+              <span class="check-title">Transfer Drive ownership</span>
+              <span class="check-desc">Hand files owned by leavers to their manager before accounts close.</span>
+            </span>
+            <span class="check-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path class="check-path" d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            </span>
+          </button>
+        </li>
+        <li class="reveal">
+          <button class="glass check-card" type="button" aria-pressed="false" data-task="remove">
+            <span class="check-icon"><img src="assets/icon-user-minus.svg" alt="" width="26" height="26"></span>
+            <span class="check-body">
+              <span class="check-title">Remove departed users</span>
+              <span class="check-desc">Suspend accounts, revoke tokens and pull them from groups.</span>
+            </span>
+            <span class="check-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path class="check-path" d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            </span>
+          </button>
+        </li>
+        <li class="reveal">
+          <button class="glass check-card" type="button" aria-pressed="false" data-task="audit">
+            <span class="check-icon"><img src="assets/icon-link.svg" alt="" width="26" height="26"></span>
+            <span class="check-body">
+              <span class="check-title">Audit public sharing</span>
+              <span class="check-desc">Find “anyone with the link” files and restrict what shouldn’t be public.</span>
+            </span>
+            <span class="check-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path class="check-path" d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            </span>
+          </button>
+        </li>
+        <li class="reveal">
+          <button class="glass check-card" type="button" aria-pressed="false" data-task="report">
+            <span class="check-icon"><img src="assets/icon-report.svg" alt="" width="26" height="26"></span>
+            <span class="check-body">
+              <span class="check-title">Send year-end report</span>
+              <span class="check-desc">Email a summary of storage, access changes and open issues to leadership.</span>
+            </span>
+            <span class="check-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path class="check-path" d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. Before vs after -->
+    <section class="section section--tinted" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 class="section-title" id="how-title">Before vs after</h2>
+          <p class="section-sub">Typical hours for a 300-person school or business, done by hand versus with scheduled automations.</p>
+        </div>
+
+        <div class="compare">
+          <div class="glass compare-card reveal" id="compare">
+            <div class="compare-legend" aria-hidden="true">
+              <span><i class="swatch swatch--manual"></i>Manual</span>
+              <span><i class="swatch swatch--auto"></i>Automated</span>
+            </div>
+
+            <dl class="compare-rows">
+              <div class="compare-row" data-manual="6" data-auto="0.5">
+                <dt>Archive term files</dt>
+                <dd>
+                  <span class="bar-line"><span class="bar bar--manual"></span><span class="bar-val" data-count="6">0</span></span>
+                  <span class="bar-line"><span class="bar bar--auto"></span><span class="bar-val" data-count="0.5">0</span></span>
+                  <span class="visually-hidden">Manual 6 hours, automated 0.5 hours</span>
+                </dd>
+              </div>
+              <div class="compare-row" data-manual="5" data-auto="0.5">
+                <dt>Transfer Drive ownership</dt>
+                <dd>
+                  <span class="bar-line"><span class="bar bar--manual"></span><span class="bar-val" data-count="5">0</span></span>
+                  <span class="bar-line"><span class="bar bar--auto"></span><span class="bar-val" data-count="0.5">0</span></span>
+                  <span class="visually-hidden">Manual 5 hours, automated 0.5 hours</span>
+                </dd>
+              </div>
+              <div class="compare-row" data-manual="4" data-auto="0.25">
+                <dt>Remove departed users</dt>
+                <dd>
+                  <span class="bar-line"><span class="bar bar--manual"></span><span class="bar-val" data-count="4">0</span></span>
+                  <span class="bar-line"><span class="bar bar--auto"></span><span class="bar-val" data-count="0.25">0</span></span>
+                  <span class="visually-hidden">Manual 4 hours, automated 0.25 hours</span>
+                </dd>
+              </div>
+              <div class="compare-row" data-manual="8" data-auto="1">
+                <dt>Audit public sharing</dt>
+                <dd>
+                  <span class="bar-line"><span class="bar bar--manual"></span><span class="bar-val" data-count="8">0</span></span>
+                  <span class="bar-line"><span class="bar bar--auto"></span><span class="bar-val" data-count="1">0</span></span>
+                  <span class="visually-hidden">Manual 8 hours, automated 1 hour</span>
+                </dd>
+              </div>
+              <div class="compare-row" data-manual="6" data-auto="0.5">
+                <dt>Send year-end report</dt>
+                <dd>
+                  <span class="bar-line"><span class="bar bar--manual"></span><span class="bar-val" data-count="6">0</span></span>
+                  <span class="bar-line"><span class="bar bar--auto"></span><span class="bar-val" data-count="0.5">0</span></span>
+                  <span class="visually-hidden">Manual 6 hours, automated 0.5 hours</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="compare-totals">
+            <div class="glass total-card reveal" style="--d:1">
+              <p class="total-label">Manual</p>
+              <p class="total-num"><span data-count="29">0</span><small> h</small></p>
+              <p class="total-note">Spreadsheets, admin console, one user at a time.</p>
+            </div>
+            <div class="glass total-card total-card--accent reveal" style="--d:2">
+              <p class="total-label">Automated</p>
+              <p class="total-num"><span data-count="2.75">0</span><small> h</small></p>
+              <p class="total-note">Mostly reviewing results and approving changes.</p>
+            </div>
+            <p class="total-saved reveal" style="--d:3">
+              That’s about <strong><span data-count="26">0</span> hours</strong> back before the break.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Offer banner -->
+    <section class="section container" id="offer" aria-labelledby="offer-title">
+      <div class="offer reveal">
+        <div class="offer-copy">
+          <p class="offer-kicker">
+            <span class="festive-only">Holiday plan</span>
+            <span class="standard-only">Starter plan</span>
+          </p>
+          <h2 class="offer-title" id="offer-title">Holiday plan — 2 months free <span class="offer-note">(concept offer)</span></h2>
+          <p class="offer-text">Every automation in the checklist, unlimited runs, and a year-end report template. No card required in this demo.</p>
+        </div>
+        <div class="offer-cta">
+          <button class="btn btn--light" type="button" id="offer-cta">Claim 2 months free</button>
+          <p class="offer-status" id="offer-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Testimonials -->
+    <section class="section container" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Sample testimonials</p>
+        <h2 class="section-title" id="testimonials-title">What teams could say</h2>
+        <p class="section-sub">These are illustrative quotes written for this concept, not real customers.</p>
+      </div>
+
+      <div class="testimonials" data-stagger>
+        <figure class="glass quote reveal">
+          <span class="quote-tag">Sample</span>
+          <blockquote>“Leaver accounts used to eat my whole last week of term. This year the transfers ran overnight and I just checked the report.”</blockquote>
+          <figcaption>
+            <span class="avatar" aria-hidden="true">AM</span>
+            <span><strong>Alex M.</strong><br><span class="quote-role">IT lead, secondary school</span></span>
+          </figcaption>
+        </figure>
+        <figure class="glass quote reveal">
+          <span class="quote-tag">Sample</span>
+          <blockquote>“The sharing audit found 300 public links we’d forgotten about. Fixing them took one approval instead of an afternoon.”</blockquote>
+          <figcaption>
+            <span class="avatar" aria-hidden="true">PR</span>
+            <span><strong>Priya R.</strong><br><span class="quote-role">Operations, 40-person agency</span></span>
+          </figcaption>
+        </figure>
+        <figure class="glass quote reveal">
+          <span class="quote-tag">Sample</span>
+          <blockquote>“Our board got a clean year-end summary on the 20th. Nobody had to build a slide by hand.”</blockquote>
+          <figcaption>
+            <span class="avatar" aria-hidden="true">JT</span>
+            <span><strong>Jordan T.</strong><br><span class="quote-role">Office manager, non-profit</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section class="section container container--narrow" id="faq" aria-labelledby="faq-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title" id="faq-title">Questions, answered</h2>
+      </div>
+
+      <div class="faq" data-stagger>
+        <div class="glass faq-item reveal">
+          <h3>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">
+              Is Foresight Concept a real product?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-1-btn">
+            <div class="faq-inner"><p>No. This is a portfolio concept that shows how a year-end campaign page for a Google Workspace automation tool could look and behave. The offer is not real.</p></div>
+          </div>
+        </div>
+        <div class="glass faq-item reveal">
+          <h3>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">
+              What access would it need to our Workspace?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-2-btn">
+            <div class="faq-inner"><p>In this concept, a super admin approves a narrow set of Admin and Drive scopes. Each automation shows exactly what it will change and waits for approval before it runs.</p></div>
+          </div>
+        </div>
+        <div class="glass faq-item reveal">
+          <h3>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">
+              What happens to files owned by people who left?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-3-btn">
+            <div class="faq-inner"><p>Ownership moves to a manager or a shared drive you choose before the account is suspended, so nothing disappears when licences are freed up.</p></div>
+          </div>
+        </div>
+        <div class="glass faq-item reveal">
+          <h3>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">
+              Can the festive look be turned off after the campaign?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-4-btn">
+            <div class="faq-inner"><p>Yes. Use the Festive / Standard switch in the navigation. Standard hides the snow and seasonal glows, and your choice is remembered.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top" aria-label="Foresight Concept, back to top">
+        <img src="assets/logo.svg" alt="" width="28" height="28">
+        <span>Foresight<span class="brand-sub"> Concept</span></span>
+      </a>
+      <div class="footer-text">
+        <p>Concept demo by [Your Name] — not an official offer.</p>
+        <p>Colour palette inspired by Marusya Design.</p>
+        <p class="footer-small">Google Workspace is a trademark of Google LLC. This project is not affiliated with Google.</p>
+      </div>
+      <a class="link-btn" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
